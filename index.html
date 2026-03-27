@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Between Sessions — New Roots Coaching</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Variables ──────────────────────────────────────────── */
+    :root {
+      --purple:   #6a3f8e;
+      --green:    #2e8b68;
+      --amber:    #f5b642;
+      --cream:    #eae1d0;
+      --offwhite: #fafafa;
+      --blue:     #4a90e2;
+      --dark:     #1a1a1a;
+      --mid:      #555;
+      --light:    #999;
+      --radius:   12px;
+      --shadow:   0 4px 32px rgba(106,63,142,0.08);
+    }
+
+    /* ── Reset ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--offwhite);
+      color: var(--dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout ─────────────────────────────────────────────── */
+    .app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── Header ─────────────────────────────────────────────── */
+    header {
+      width: 100%;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(106,63,142,0.1);
+      background: rgba(250,250,250,0.95);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--purple);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: var(--light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .session-info {
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: var(--light);
+      font-weight: 300;
+    }
+
+    .session-name {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    /* ── Entry Screen ───────────────────────────────────────── */
+    #entry-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .entry-icon {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      margin-bottom: 28px;
+      filter: drop-shadow(0 4px 16px rgba(106,63,142,0.2));
+    }
+
+    .entry-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--purple);
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .entry-subtitle {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--mid);
+      text-align: center;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 380px;
+    }
+
+    .entry-subtitle em {
+      color: var(--purple);
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--green);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      align-self: flex-start;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .pseudo-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 14px 18px;
+      border: 1.5px solid rgba(106,63,142,0.2);
+      border-radius: var(--radius);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--dark);
+      background: white;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .pseudo-input::placeholder {
+      color: #ccc;
+      font-style: italic;
+    }
+
+    .pseudo-input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(106,63,142,0.08);
+    }
+
+    .enter-btn {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 340px;
+      padding: 14px;
+      background: var(--purple);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .enter-btn:hover { background: #7d4ea8; }
+    .enter-btn:active { transform: scale(0.99); }
+    .enter-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+    .entry-note {
+      margin-top: 28px;
+      font-size: 0.75rem;
+      color: var(--light);
+      text-align: center;
+      line-height: 1.6;
+      max-width: 320px;
+    }
+
+    /* ── Chat Screen ────────────────────────────────────────── */
+    #chat-screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    #chat-screen.active {
+      display: flex;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      scroll-behavior: smooth;
+    }
+
+    .messages::-webkit-scrollbar { width: 4px; }
+    .messages::-webkit-scrollbar-track { background: transparent; }
+    .messages::-webkit-scrollbar-thumb { background: rgba(106,63,142,0.15); border-radius: 2px; }
+
+    /* Welcome message */
+    .welcome-msg {
+      background: linear-gradient(135deg, rgba(106,63,142,0.05), rgba(46,139,104,0.05));
+      border: 1px solid rgba(106,63,142,0.1);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--mid);
+    }
+
+    .welcome-msg strong {
+      color: var(--purple);
+      font-weight: 500;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+    }
+
+    /* Message bubbles */
+    .message {
+      display: flex;
+      flex-direction: column;
+      max-width: 85%;
+      animation: fadeUp 0.3s ease both;
+    }
+
+    .message.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .message.assistant {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .bubble {
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+
+    .message.user .bubble {
+      background: var(--purple);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message.assistant .bubble {
+      background: white;
+      color: var(--dark);
+      border: 1px solid rgba(106,63,142,0.1);
+      border-bottom-left-radius: 4px;
+      box-shadow: var(--shadow);
+    }
+
+    .msg-time {
+      font-size: 0.68rem;
+      color: var(--light);
+      margin-top: 4px;
+      padding: 0 4px;
+    }
+
+    /* Typing indicator */
+    .typing {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 14px 18px;
+      background: white;
+      border: 1px solid rgba(106,63,142,0.1);
+      border-radius: var(--radius);
+      border-bottom-left-radius: 4px;
+      width: fit-content;
+      box-shadow: var(--shadow);
+    }
+
+    .typing span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--purple);
+      opacity: 0.4;
+      animation: pulse 1.2s infinite;
+    }
+
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+    /* Input area */
+    .input-area {
+      padding: 16px 0 24px;
+      border-top: 1px solid rgba(106,63,142,0.08);
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .msg-input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1.5px solid rgba(106,63,142,0.15);
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--dark);
+      background: white;
+      outline: none;
+      resize: none;
+      min-height: 48px;
+      max-height: 140px;
+      line-height: 1.5;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .msg-input::placeholder { color: #bbb; }
+
+    .msg-input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(106,63,142,0.06);
+    }
+
+    .send-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--green);
+      border: none;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .send-btn:hover { background: #27a076; }
+    .send-btn:active { transform: scale(0.95); }
+    .send-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+    .send-btn svg { width: 18px; height: 18px; }
+
+    /* End session */
+    .end-session {
+      text-align: center;
+      padding-bottom: 8px;
+    }
+
+    .end-btn {
+      background: none;
+      border: none;
+      font-size: 0.75rem;
+      color: var(--light);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .end-btn:hover { color: var(--mid); }
+
+    /* ── Error ──────────────────────────────────────────────── */
+    .error-msg {
+      font-size: 0.8rem;
+      color: #c0392b;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* ── Animations ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 80%, 100% { opacity: 0.4; transform: scale(1); }
+      40%            { opacity: 1;   transform: scale(1.2); }
+    }
+
+    /* ── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .entry-title { font-size: 1.8rem; }
+      header { padding: 16px 20px; }
+      #chat-screen { padding: 0 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Header -->
+  <header>
+    <img class="logo" src="siteIcon.png" alt="New Roots Coaching" onerror="this.style.display='none'" />
+    <div class="brand">
+      <span class="brand-name">New Roots Coaching</span>
+      <span class="brand-sub">Between Sessions</span>
+    </div>
+    <div class="session-info" id="session-info" style="display:none">
+      <span class="session-name" id="session-name-display"></span>
+    </div>
+  </header>
+
+  <!-- Entry Screen -->
+  <div id="entry-screen">
+    <img class="entry-icon" src="siteIcon.png" alt="" onerror="this.style.display='none'" />
+    <h1 class="entry-title">Welcome to your<br><em>in-between space</em></h1>
+    <p class="entry-subtitle">
+      This companion is here for the moments between sessions —
+      to help you think, reflect, and stay connected to your process.
+      <em>Everything shared here is part of your work with Janine.</em>
+    </p>
+    <div class="field-label">Your name for this space</div>
+    <input
+      type="text"
+      class="pseudo-input"
+      id="pseudo-input"
+      placeholder="e.g. Bluebell"
+      maxlength="40"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <div class="error-msg" id="entry-error"></div>
+    <button class="enter-btn" id="enter-btn">Knock</button>
+    <p class="entry-note">
+      This is a safe, private space. Your name here is known only to you and Janine.
+      This companion does not replace your sessions — it walks alongside them.
+    </p>
+  </div>
+
+  <!-- Chat Screen -->
+  <div id="chat-screen">
+    <div class="messages" id="messages">
+      <div class="welcome-msg" id="welcome-msg"></div>
+    </div>
+    <div class="end-session">
+      <button class="end-btn" id="end-btn">end this conversation</button>
+    </div>
+    <div class="input-area">
+      <textarea
+        class="msg-input"
+        id="msg-input"
+        placeholder="What's on your mind..."
+        rows="1"
+      ></textarea>
+      <button class="send-btn" id="send-btn" title="Send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ── Config ───────────────────────────────────────────────────
+  const API = 'https://companion-backend-79uy.onrender.com';
+
+  // ── State ────────────────────────────────────────────────────
+  let pseudo = null;
+  let isLoading = false;
+
+  // ── Elements ─────────────────────────────────────────────────
+  const entryScreen      = document.getElementById('entry-screen');
+  const chatScreen       = document.getElementById('chat-screen');
+  const pseudoInput      = document.getElementById('pseudo-input');
+  const enterBtn         = document.getElementById('enter-btn');
+  const entryError       = document.getElementById('entry-error');
+  const messages         = document.getElementById('messages');
+  const welcomeMsg       = document.getElementById('welcome-msg');
+  const msgInput         = document.getElementById('msg-input');
+  const sendBtn          = document.getElementById('send-btn');
+  const endBtn           = document.getElementById('end-btn');
+  const sessionInfo      = document.getElementById('session-info');
+  const sessionNameDisp  = document.getElementById('session-name-display');
+
+  // ── Entry ────────────────────────────────────────────────────
+  pseudoInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') enterSession();
+  });
+
+  enterBtn.addEventListener('click', enterSession);
+
+  async function enterSession() {
+    const name = pseudoInput.value.trim();
+    if (!name) {
+      entryError.textContent = 'Please enter a name for this space.';
+      return;
+    }
+    entryError.textContent = '';
+    enterBtn.disabled = true;
+    enterBtn.textContent = 'Opening the door...';
+
+    try {
+      const res = await fetch(`${API}/session/start`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pseudo: name }),
+      });
+      if (!res.ok) throw new Error('Could not start session.');
+      const data = await res.json();
+      pseudo = data.pseudo;
+      openChat();
+    } catch (err) {
+      entryError.textContent = 'Something went wrong. Please try again.';
+      enterBtn.disabled = false;
+      enterBtn.textContent = 'Enter';
+    }
+  }
+
+  function openChat() {
+    entryScreen.style.display = 'none';
+    chatScreen.classList.add('active');
+    sessionInfo.style.display = 'block';
+    sessionNameDisp.textContent = pseudo;
+
+    welcomeMsg.innerHTML = `
+      <strong>Come in, ${pseudo}.</strong><br><br>
+      This is your space — unhurried, without agenda.
+      You can think out loud, bring something that's been sitting with you,
+      or simply arrive and see what comes.<br><br>
+      What would you like to bring today?
+    `;
+    msgInput.focus();
+  }
+
+  // ── Auto-resize textarea ─────────────────────────────────────
+  msgInput.addEventListener('input', () => {
+    msgInput.style.height = 'auto';
+    msgInput.style.height = Math.min(msgInput.scrollHeight, 140) + 'px';
+  });
+
+  msgInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  sendBtn.addEventListener('click', sendMessage);
+
+  // ── Send ─────────────────────────────────────────────────────
+  async function sendMessage() {
+    const text = msgInput.value.trim();
+    if (!text || isLoading) return;
+
+    isLoading = true;
+    sendBtn.disabled = true;
+    msgInput.value = '';
+    msgInput.style.height = 'auto';
+
+    appendMessage('user', text);
+
+    const typing = appendTyping();
+
+    try {
+      const res = await fetch(`${API}/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pseudo, message: text }),
+      });
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      typing.remove();
+      appendMessage('assistant', data.reply);
+    } catch {
+      typing.remove();
+      appendMessage('assistant', 'Something went quiet on my end. Please try again in a moment.');
+    } finally {
+      isLoading = false;
+      sendBtn.disabled = false;
+      msgInput.focus();
+    }
+  }
+
+  // ── Message helpers ──────────────────────────────────────────
+  function appendMessage(role, text) {
+    const div = document.createElement('div');
+    div.className = `message ${role}`;
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = text;
+
+    const time = document.createElement('div');
+    time.className = 'msg-time';
+    time.textContent = now();
+
+    div.appendChild(bubble);
+    div.appendChild(time);
+    messages.appendChild(div);
+    scrollToBottom();
+    return div;
+  }
+
+  function appendTyping() {
+    const wrap = document.createElement('div');
+    wrap.className = 'message assistant';
+    wrap.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
+    messages.appendChild(wrap);
+    scrollToBottom();
+    return wrap;
+  }
+
+  function scrollToBottom() {
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function now() {
+    return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  // ── End session ──────────────────────────────────────────────
+  endBtn.addEventListener('click', async () => {
+    if (!confirm('End this conversation? The session will be closed.')) return;
+    try {
+      await fetch(`${API}/session/end`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pseudo }),
+      });
+    } catch {}
+    chatScreen.classList.remove('active');
+    chatScreen.style.display = 'none';
+    entryScreen.style.display = 'flex';
+    sessionInfo.style.display = 'none';
+    pseudoInput.value = '';
+    messages.innerHTML = '<div class="welcome-msg" id="welcome-msg"></div>';
+    pseudo = null;
+  });
+</script>
+</body>
+</html>
